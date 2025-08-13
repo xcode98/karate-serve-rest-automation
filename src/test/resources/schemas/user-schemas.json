@@ -1,0 +1,50 @@
+{
+  "userSchema": {
+    "_id": "#string",
+    "nome": "#string",
+    "email": "#string",
+    "password": "#string",
+    "administrador": "#string"
+  },
+  
+  "userCreateRequestSchema": {
+    "nome": "#string",
+    "email": "#string",
+    "password": "#string",
+    "administrador": "#string"
+  },
+  
+  "userListSchema": {
+    "usuarios": "#[] userSchema",
+    "quantidade": "#number"
+  },
+  
+  "userCreateResponseSchema": {
+    "message": "#string",
+    "_id": "#string"
+  },
+  
+  "userUpdateResponseSchema": {
+    "message": "#string"
+  },
+  
+  "userDeleteResponseSchema": {
+    "message": "#string"
+  },
+  
+  "errorResponseSchema": {
+    "message": "#string",
+    "error": "#? string"
+  },
+  
+  "validationErrorSchema": {
+    "nome": "#? string",
+    "email": "#? string", 
+    "password": "#? string",
+    "administrador": "#? string"
+  },
+  
+  "notFoundSchema": {
+    "message": "#string"
+  }
+}

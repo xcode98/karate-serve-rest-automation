@@ -1,0 +1,133 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Karate Reports (these are generated, but we want to keep the structure in docs)
+target/karate-reports/
+target/surefire-reports/
+
+# Maven Wrapper (uncomment if you don't want to include the maven wrapper)
+# .mvn/
+# mvnw
+# mvnw.cmd
+
+# Test output files
+*.tmp
+*.temp
+
+# IDE temp files
+*.swp
+*.swo
+*~
+
+# Node modules (if using any node-based tools)
+node_modules/
+
+# Environment specific files
+*.env
+.env.local
+.env.*.local
+
+# Coverage reports
+jacoco.exec
+*.exec
+
+# JRebel
+rebel.xml
+
+# JProfiler
+*.jprofiler
+
+# Android Studio
+*.apk
+*.ap_
+*.aab
+
+# Gradle
+.gradle
+gradle-wrapper.properties
+
+# SonarLint plugin
+.sonarlint
+
+# Editor backup files
+*.orig
+*.bak
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Application specific
+application-*.properties
+!application.properties
