@@ -45,29 +45,16 @@ mvn -version
 # Ejemplo: Apache Maven 3.8.6
 ```
 
-**Verificar Git:**
-```bash
-git --version
-# Ejemplo: git version 2.34.1
-```
-
 ### 3. **Instalar dependencias:**
 ```bash
 mvn clean install
 ```
 
-### 4. **Verificar instalación:**
-```bash
-mvn clean test
-```
-
-Si todo está configurado correctamente, deberías ver todos los tests ejecutándose exitosamente.
-
 ## 🏃‍♂️ Ejecución de Tests
 
 ### Ejecutar todos los tests
 ```bash
-mvn test
+mvn test -Dtest=UsersAPITestRunner#testAllFeatures
 ```
 
 ### Ejecutar tests específicos por tags
