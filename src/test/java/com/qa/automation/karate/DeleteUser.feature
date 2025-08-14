@@ -8,7 +8,7 @@ Feature: API de Usuarios - Eliminar Usuario
     * def testData = call read('classpath:com/qa/automation/utils/TestDataGenerator.js')
     * def validUser = testData.generateUser()
     * def schemas = read('classpath:schemas/user-schemas.json')
-    * def successSchema = schemas.successSchema
+    * def userDeleteResponseSchema = schemas.userDeleteResponseSchema
 
   @positive @smoke
   Scenario: Eliminar un usuario del sistema
@@ -21,7 +21,7 @@ Feature: API de Usuarios - Eliminar Usuario
     Given path '/usuarios/' + userId
     When method DELETE
     Then status 200
-    And match response contains { message: '#string' }
+    And match response == userDeleteResponseSchema
     And match response.message == 'Registro excluído com sucesso'
 
   @negative
@@ -29,4 +29,4 @@ Feature: API de Usuarios - Eliminar Usuario
     Given path '/usuarios/inexistent-id-12345'
     When method DELETE
     Then status 200
-    And match response contains { message: '#string' }
+    And match response == userDeleteResponseSchema

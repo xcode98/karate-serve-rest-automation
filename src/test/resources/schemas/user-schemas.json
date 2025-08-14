@@ -15,7 +15,7 @@
   },
   
   "userListSchema": {
-    "usuarios": "#[] userSchema",
+    "usuarios": "#array",
     "quantidade": "#number"
   },
   
@@ -33,8 +33,7 @@
   },
   
   "errorResponseSchema": {
-    "message": "#string",
-    "error": "#? string"
+    "message": "#string"
   },
   
   "validationErrorSchema": {
@@ -44,7 +43,7 @@
     "administrador": "#? string"
   },
   
-  "notFoundSchema": {
-    "message": "#string"
+  "idValidationErrorSchema": {
+    "id": "#string"
   }
 }

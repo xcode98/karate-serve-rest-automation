@@ -9,12 +9,11 @@ import org.junit.jupiter.api.Test;
  */
 public class UsersAPITestRunner {
 
-    @Test
-    void testAllFeatures() {
+    @Karate.Test
+    Karate testAllFeatures() {
         // Ejecutar todos los feature files
-        Karate.run("ListUsers.feature", "CreateUser.feature", "GetUserById.feature", "UpdateUser.feature", "DeleteUser.feature")
-                .tags("~@ignore")
-                .relativeTo(getClass());
+        return Karate.run("classpath:com/qa/automation/karate")
+                .tags("~@ignore");
     }
 
     @Karate.Test

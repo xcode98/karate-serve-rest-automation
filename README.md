@@ -97,6 +97,8 @@ mvn test -Dtest=UsersAPITestRunner
 mvn test -Dkarate.env=dev
 ```
 
+
+
 ## 📁 Estructura del Proyecto
 
 ```
@@ -105,7 +107,7 @@ karate-serve-rest-automation/
 ├── pom.xml                            # Configuración de Maven
 ├── README.md                          # Documentación principal
 ├── ESTRATEGIA_AUTOMATIZACION.md       # Estrategia detallada
-├── run-tests.sh                       # Script para ejecutar tests
+├── LICENSE                            # Licencia MIT
 ├── src/
 │   ├── main/java/                     # Código fuente principal
 │   │   └── com/qa/automation/utils/   # Utilidades reutilizables
@@ -237,11 +239,7 @@ mvn clean install -U
 mvn dependency:tree
 ```
 
-### ❌ Permisos en run-tests.sh (macOS/Linux)
-```bash
-chmod +x run-tests.sh
-./run-tests.sh
-```
+
 
 ### ❌ Problemas con caracteres especiales
 Asegúrate de que el terminal use codificación UTF-8:

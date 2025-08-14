@@ -9,8 +9,9 @@ Feature: API de Usuarios - Crear Usuario
     * def validUser = testData.generateUser()
     * def invalidUser = testData.generateInvalidUser()
     * def schemas = read('classpath:schemas/user-schemas.json')
-    * def userResponseSchema = schemas.userResponseSchema
-    * def errorSchema = schemas.errorSchema
+    * def userCreateResponseSchema = schemas.userCreateResponseSchema
+    * def errorResponseSchema = schemas.errorResponseSchema
+    * def validationErrorSchema = schemas.validationErrorSchema
 
   @positive @smoke
   Scenario: Registrar un nuevo usuario con datos válidos
@@ -18,7 +19,7 @@ Feature: API de Usuarios - Crear Usuario
     And request validUser
     When method POST
     Then status 201
-    And match response == userResponseSchema
+    And match response == userCreateResponseSchema
     And match response contains { message: '#string', _id: '#string' }
     And match response.message == 'Cadastro realizado com sucesso'
 
@@ -28,7 +29,12 @@ Feature: API de Usuarios - Crear Usuario
     And request invalidUser
     When method POST
     Then status 400
-    And match response contains { nome: '#string', email: '#string', administrador: '#string' }
+    And match response contains { nome: '#string' }
+    And match response contains { email: '#string' }
+    And match response contains { administrador: '#string' }
+    And match response.nome == 'nome não pode ficar em branco'
+    And match response.email == 'email deve ser um email válido'
+    And match response.administrador == "administrador deve ser 'true' ou 'false'"
 
   @negative
   Scenario: Intentar registrar usuario con email duplicado
@@ -42,5 +48,5 @@ Feature: API de Usuarios - Crear Usuario
     And request validUser
     When method POST
     Then status 400
-    And match response contains { message: '#string' }
+    And match response == errorResponseSchema
     And match response.message contains 'email'

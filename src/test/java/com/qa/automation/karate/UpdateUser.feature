@@ -9,7 +9,8 @@ Feature: API de Usuarios - Actualizar Usuario
     * def validUser = testData.generateUser()
     * def userForUpdate = testData.generateUserForUpdate()
     * def schemas = read('classpath:schemas/user-schemas.json')
-    * def successSchema = schemas.successSchema
+    * def userUpdateResponseSchema = schemas.userUpdateResponseSchema
+    * def userCreateResponseSchema = schemas.userCreateResponseSchema
 
   @positive @smoke
   Scenario: Actualizar la información de un usuario existente
@@ -23,7 +24,7 @@ Feature: API de Usuarios - Actualizar Usuario
     And request userForUpdate
     When method PUT
     Then status 200
-    And match response contains { message: '#string' }
+    And match response == userUpdateResponseSchema
     And match response.message == 'Registro alterado com sucesso'
 
   @negative
@@ -32,4 +33,4 @@ Feature: API de Usuarios - Actualizar Usuario
     And request userForUpdate
     When method PUT
     Then status 201
-    And match response contains { message: '#string', _id: '#string' }
+    And match response == userCreateResponseSchema

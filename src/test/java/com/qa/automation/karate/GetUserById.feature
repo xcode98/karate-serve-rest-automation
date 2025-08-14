@@ -9,7 +9,7 @@ Feature: API de Usuarios - Buscar Usuario por ID
     * def validUser = testData.generateUser()
     * def schemas = read('classpath:schemas/user-schemas.json')
     * def userSchema = schemas.userSchema
-    * def errorSchema = schemas.errorSchema
+    * def idValidationErrorSchema = schemas.idValidationErrorSchema
 
   @positive @smoke
   Scenario: Buscar un usuario específico por su ID
@@ -31,4 +31,4 @@ Feature: API de Usuarios - Buscar Usuario por ID
     Given path '/usuarios/inexistent-id-12345'
     When method GET
     Then status 400
-    And match response contains { id: '#string' }
+    And match response == idValidationErrorSchema
