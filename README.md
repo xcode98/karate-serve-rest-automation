@@ -57,6 +57,16 @@ mvn clean install
 mvn test -Dtest=UsersAPITestRunner#testAllFeatures
 ```
 
+### Abrir Reporte Karate en macOS
+```bash
+open target/karate-reports/karate-summary.html  
+```
+
+### Abrir Reporte Karate en Windows
+```bash
+start target/karate-reports/karate-summary.html
+```
+
 ### Ejecutar tests específicos por tags
 
 **Tests de humo (smoke):**
@@ -185,119 +195,3 @@ Configuración de Maven con:
 - Dependencias de Karate
 - Perfiles para diferentes tipos de tests
 - Configuración de plugins
-
-## 🚨 Troubleshooting
-
-### ❌ Error: "JAVA_HOME not set"
-```bash
-# En Windows
-set JAVA_HOME=C:\Program Files\Java\jdk-15
-set PATH=%JAVA_HOME%\bin;%PATH%
-
-# En macOS/Linux
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-15.jdk/Contents/Home
-export PATH=$JAVA_HOME/bin:$PATH
-```
-
-### ❌ Error de compatibilidad de Java
-Si obtienes errores de versión, verifica:
-```bash
-java -version
-javac -version
-# Ambos deben mostrar Java 15 o superior
-```
-
-### ❌ Tests fallando por timeout
-Verifica conectividad a la API:
-```bash
-curl -I https://serverest.dev/usuarios
-# Debe devolver: HTTP/2 200
-```
-
-### ❌ Problemas de dependencias Maven
-```bash
-# Limpiar caché de Maven
-mvn dependency:purge-local-repository
-
-# Reinstalar dependencias
-mvn clean install -U
-
-# Verificar dependencias
-mvn dependency:tree
-```
-
-
-
-### ❌ Problemas con caracteres especiales
-Asegúrate de que el terminal use codificación UTF-8:
-```bash
-# Windows
-chcp 65001
-
-# Linux/macOS (agregar a .bashrc o .zshrc)
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-```
-
-## 📝 Notas Adicionales
-
-- Los tests incluyen validación de esquemas JSON
-- Se manejan casos positivos y negativos
-- Se incluyen utilidades para generación de datos de prueba
-- Los reportes se generan en formato HTML para fácil visualización
-
-## 🚀 Configuración Inicial del Repositorio
-
-### Primera configuración (solo una vez):
-
-```bash
-# Inicializar Git (si es un proyecto nuevo)
-git init
-
-# Agregar archivos al repositorio
-git add .
-
-# Hacer el primer commit
-git commit -m "feat: initial commit - Karate ServeRest API automation suite"
-
-# Conectar con repositorio remoto
-git remote add origin https://github.com/tu-usuario/karate-serve-rest-automation.git
-
-# Subir al repositorio
-git push -u origin main
-```
-
-## 🤝 Contribución
-
-Para contribuir al proyecto:
-
-1. **Fork el proyecto** en GitHub
-2. **Clonar tu fork**:
-   ```bash
-   git clone https://github.com/tu-usuario/karate-serve-rest-automation.git
-   ```
-3. **Crear una rama para tu feature**:
-   ```bash
-   git checkout -b feature/nueva-funcionalidad
-   ```
-4. **Hacer tus cambios y commit**:
-   ```bash
-   git add .
-   git commit -m "feat: agregar nueva funcionalidad"
-   ```
-5. **Push a tu rama**:
-   ```bash
-   git push origin feature/nueva-funcionalidad
-   ```
-6. **Abrir un Pull Request** en GitHub
-
-### 📝 Convenciones de Commit
-- `feat:` - Nueva funcionalidad
-- `fix:` - Corrección de errores
-- `docs:` - Cambios en documentación
-- `test:` - Agregar o modificar tests
-- `refactor:` - Refactorización de código
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT.
